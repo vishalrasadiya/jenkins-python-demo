@@ -1,0 +1,37 @@
+name: Deploy Dashboard
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, docker]
+
+    steps:
+      - name: Log in to GHCR
+        run: |
+          docker login ghcr.io `
+            -u "${{ github.actor }}" `
+            -p "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: Pull Docker image
+        run: |
+          docker pull ghcr.io/${{ github.repository_owner }}/personal-dashboard:${{ github.sha }}
+
+      - name: Stop existing container
+        run: |
+          docker stop personal-dashboard
+          docker rm personal-dashboard
+        continue-on-error: true
+
+      - name: Start dashboard
+        run: |
+          docker run -d `
+            --name personal-dashboard `
+            --restart unless-stopped `
+            -p 8050:8050 `
+            ghcr.io/${{ github.repository_owner }}/personal-dashboard:${{ github.sha }}
