@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       image_tag:
-        description: e1b4e29aec66514743a35a01d6c34c303ec2eff8
+        description: "Docker image tag to deploy"
         required: true
         type: string
 
