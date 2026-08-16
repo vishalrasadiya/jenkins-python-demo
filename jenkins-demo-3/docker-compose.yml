@@ -1,0 +1,10 @@
+services:
+  docker-agent:
+    image: my-jenkins-docker-agent
+    container_name: docker-agent
+    environment:
+      JENKINS_URL: http://host.docker.internal:8080
+      JENKINS_SECRET: a5e5aaa63cb378e99e48604c98b05c79d32831a0ce3e69782f64490c40851fd9
+      JENKINS_AGENT_NAME: docker-agent
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
