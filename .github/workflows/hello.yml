@@ -1,22 +1,27 @@
-name: My First GitHub Action
+name: Python CI
 
 on:
   workflow_dispatch:
 
 jobs:
-  hello:
+  test:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Show files
-        run: |
-          echo "Repository contents:"
-          ls -la
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-      - name: Show dashboard directory
+      - name: Install dependencies
+        working-directory: jenkins-demo-3/dashboard
         run: |
-          echo "Dashboard contents:"
-          ls -la jenkins-demo-3/dashboard
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run tests
+        working-directory: jenkins-demo-3/dashboard
+        run: pytest
