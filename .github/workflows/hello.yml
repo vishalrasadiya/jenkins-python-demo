@@ -1,6 +1,10 @@
 name: Python CI
 
 on:
+  push:
+    branches:
+      - main
+
   workflow_dispatch:
 
 jobs:
@@ -25,3 +29,9 @@ jobs:
       - name: Run tests
         working-directory: jenkins-demo-3/dashboard
         run: pytest
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            -t personal-dashboard:ci \
+            ./jenkins-demo-3/dashboard
