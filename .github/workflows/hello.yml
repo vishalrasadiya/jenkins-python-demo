@@ -8,11 +8,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Say Hello
-        run: echo "Hello from GitHub Actions!"
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Show operating system
-        run: uname -a
+      - name: Show files
+        run: |
+          echo "Repository contents:"
+          ls -la
 
-      - name: Show current directory
-        run: pwd
+      - name: Show dashboard directory
+        run: |
+          echo "Dashboard contents:"
+          ls -la jenkins-demo-3/dashboard
