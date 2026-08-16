@@ -19,7 +19,7 @@ fig = px.line(
 
 app.layout = html.Div(
     [
-        html.H1("My Personal Dashboard"),
+        html.H1("My Personal Dashboard 🚀"),
 
         html.Div(
             [
