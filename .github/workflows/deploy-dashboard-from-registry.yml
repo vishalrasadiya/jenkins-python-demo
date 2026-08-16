@@ -1,4 +1,4 @@
-name: Deploy Dashboard
+name: Deploy Dashboard from Registry
 
 on:
   workflow_dispatch:
