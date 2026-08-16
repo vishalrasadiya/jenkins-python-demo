@@ -1,0 +1,31 @@
+name: Deploy Dashboard
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, docker]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            -t personal-dashboard:github-actions \
+            ./jenkins-demo-3/dashboard
+
+      - name: Stop existing container
+        run: |
+          docker stop personal-dashboard || true
+          docker rm personal-dashboard || true
+
+      - name: Start dashboard
+        run: |
+          docker run -d \
+            --name personal-dashboard \
+            --restart unless-stopped \
+            -p 8050:8050 \
+            personal-dashboard:github-actions
