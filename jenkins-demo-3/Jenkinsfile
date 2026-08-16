@@ -1,0 +1,27 @@
+pipeline {
+    agent {
+        label 'docker'
+    }
+
+    stages {
+        stage('Build') {
+            steps {
+                sh 'docker build -t personal-dashboard ./jenkins-demo-3/dashboard'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh '''
+                    docker stop personal-dashboard || true
+                    docker rm personal-dashboard || true
+
+                    docker run -d \
+                      --name personal-dashboard \
+                      -p 8050:8050 \
+                      personal-dashboard
+                '''
+            }
+        }
+    }
+}
