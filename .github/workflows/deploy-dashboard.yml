@@ -12,20 +12,13 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build Docker image
-        run: |
-          docker build \
-            -t personal-dashboard:github-actions \
-            ./jenkins-demo-3/dashboard
+        run: docker build -t personal-dashboard:github-actions ./jenkins-demo-3/dashboard
 
       - name: Stop existing container
         run: |
-          docker stop personal-dashboard || true
-          docker rm personal-dashboard || true
+          docker stop personal-dashboard
+          docker rm personal-dashboard
+        continue-on-error: true
 
       - name: Start dashboard
-        run: |
-          docker run -d \
-            --name personal-dashboard \
-            --restart unless-stopped \
-            -p 8050:8050 \
-            personal-dashboard:github-actions
+        run: docker run -d --name personal-dashboard --restart unless-stopped -p 8050:8050 personal-dashboard:github-actions
